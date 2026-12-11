@@ -1,0 +1,5 @@
+{
+  "name": "Lumen",
+  "description": "A Wikipedia-powered search engine.",
+  "requestFramePermissions": []
+}
