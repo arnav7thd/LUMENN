@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Space+Grotesk:wght@400;600&display=swap">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lumen</title>
+
+<style>
+:root{--bg:#f4f5fb;--fg:#14152b;--mut:#5d6180;--glass:rgba(255,255,255,.65);--line:rgba(20,21,43,.1);--acc:#5b4bff;--b1:#a78bfa;--b2:#60a5fa;--b3:#f472b6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#07081a;--fg:#eef0ff;--mut:#9da2c7;--glass:rgba(22,24,52,.55);--line:rgba(255,255,255,.1);--acc:#a99bff;--b1:#6d28d9;--b2:#1d4ed8;--b3:#be185d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#07081a;--fg:#eef0ff;--mut:#9da2c7;--glass:rgba(22,24,52,.55);--line:rgba(255,255,255,.1);--acc:#a99bff;--b1:#6d28d9;--b2:#1d4ed8;--b3:#be185d;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 "Space Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.bg i{position:absolute;width:55vmax;height:55vmax;border-radius:50%;filter:blur(90px);opacity:.55;animation:drift 22s ease-in-out infinite alternate}
+.bg i:nth-child(1){background:var(--b1);top:-20%;left:-10%}
+.bg i:nth-child(2){background:var(--b2);bottom:-25%;right:-15%;animation-duration:28s}
+.bg i:nth-child(3){background:var(--b3);top:30%;left:40%;width:35vmax;height:35vmax;opacity:.35;animation-duration:18s}
+.bg::after{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:28px 28px}
+@keyframes drift{to{transform:translate(12vw,8vh) scale(1.15)}}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes shine{to{background-position:200% center}}
+@keyframes pulse{50%{opacity:.45}}
+.fade{animation:up .55s cubic-bezier(.2,.8,.2,1) both}
+.logo{font-family:"Caveat","Comic Sans MS",cursive;font-weight:700;color:var(--fg);user-select:none;cursor:pointer;position:relative;display:inline-block}
+.logo::after{content:"";position:absolute;left:4%;right:4%;bottom:4%;height:.1em;background:var(--acc);border-radius:50% 40% 60% 30%;transform:rotate(-2deg);opacity:.8}
+.box{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:12px 20px;background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);width:100%;transition:box-shadow .3s,transform .3s}
+.box:focus-within{box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 35%,transparent),0 12px 40px rgba(91,75,255,.25);transform:translateY(-1px)}
+.box input{flex:1;border:0;outline:0;background:none;color:var(--fg);font:inherit;font-size:17px;min-width:0}
+.box button{border:0;background:none;color:var(--mut);cursor:pointer;font-size:17px}
+#home{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;gap:26px;text-align:center}
+#home .logo{font-size:clamp(56px,14vw,104px);line-height:1}
+.tag{color:var(--mut);margin:-14px 0 0;animation-delay:.1s}
+#home .box{max-width:620px;animation-delay:.2s}
+.btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;animation-delay:.3s}
+.btn{border:0;padding:11px 22px;border-radius:999px;cursor:pointer;font:inherit;font-size:15px;font-weight:600;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.pri{background:linear-gradient(135deg,#7c3aed,#3b82f6);color:#fff;box-shadow:0 8px 24px rgba(91,75,255,.35)}
+.sec{background:var(--glass);color:var(--fg);border:1px solid var(--line);backdrop-filter:blur(12px)}
+#results{display:none}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;align-items:center;gap:22px;padding:14px 24px;background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line);flex-wrap:wrap}
+header .logo{font-size:30px}
+header .box{max-width:640px;flex:1;padding:9px 18px}
+main{max-width:720px;padding:28px 24px;margin:0 auto}
+.card{background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:20px;padding:22px 24px;margin-bottom:22px}
+.card h2{font:700 24px/1 "Caveat",cursive;margin:0 0 10px;color:var(--acc)}
+.card p{margin:.3em 0}
+.sk{height:14px;border-radius:7px;background:var(--line);margin:10px 0;animation:pulse 1.2s ease-in-out infinite}.sk.s{width:60%}
+h3{font-size:17px;margin:26px 0 12px}
+ul.kp{padding-left:20px;margin:0}ul.kp li{margin:4px 0}
+.rel{display:flex;flex-wrap:wrap;gap:8px}
+.rel button,.eng a{background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:8px 16px;color:var(--fg);cursor:pointer;font:inherit;font-size:14px;text-decoration:none;transition:transform .2s,border-color .2s}
+.rel button:hover,.eng a:hover{transform:translateY(-2px);border-color:var(--acc)}
+.eng{display:flex;flex-wrap:wrap;gap:8px}
+.res{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:0 0 12px;transition:transform .2s,border-color .2s}
+.res:hover{transform:translateX(4px);border-color:var(--acc)}
+.res .dom{font-size:12px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.res a{font-size:18px;font-weight:600;color:var(--acc);text-decoration:none}
+.res p{margin:2px 0 0;font-size:14px;color:var(--mut)}
+.mut{color:var(--mut);font-size:13px}
+.err{color:#ef4444}
+.thumb{float:right;width:110px;height:110px;object-fit:cover;border-radius:14px;margin:0 0 10px 14px}
+.ttl{font-size:21px;font-weight:600;margin:0 0 4px!important}
+.more{color:var(--acc);font-weight:600;text-decoration:none}
+.dym{background:none;border:0;color:var(--acc);font:inherit;cursor:pointer;padding:0;text-decoration:underline}
+#ans::after{content:"";display:block;clear:both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bg"><i></i><i></i><i></i></div>
+<section id="home">
+  <div class="logo fade">Lumen</div>
+  <p class="tag fade">a little search engine with a big dream</p>
+  <form class="box fade" id="f1"><span>🔍</span><input id="q1" placeholder="Search anything…" aria-label="Search" autocomplete="off"><button type="button" class="clr" aria-label="Clear">✕</button></form>
+  <div class="btns fade"><button class="btn pri" id="go1">Search</button><button class="btn sec" id="lucky">Surprise me 🎲</button></div>
+  <div class="mut" id="note"></div>
+</section>
+<section id="results">
+  <header><div class="logo" id="homeLink">Lumen</div>
+  <form class="box" id="f2"><input id="q2" aria-label="Search" autocomplete="off"><button type="button" class="clr" aria-label="Clear">✕</button><button aria-label="Search">🔍</button></form></header>
+  <main>
+    <div class="card fade"><h2>From Wikipedia</h2><div id="ans"></div></div>
+    <div id="links"></div><div id="more" class="fade"></div><div id="web" class="fade"></div>
+    <p class="mut">Results from <a href="https://www.wikipedia.org" target="_blank" rel="noopener" style="color:inherit">Wikipedia</a>. · Made by a kid with a big dream ✌️</p>
+  </main>
+</section>
+<script>
+const $=id=>document.getElementById(id);
+const W="https://en.wikipedia.org";
+let ctrl;
+const ideas=["Black hole","Taj Mahal","Solar System","Albert Einstein","Dinosaur","Mount Everest","Cricket"];
+function show(v){$("home").style.display=v==="home"?"flex":"none";$("results").style.display=v==="home"?"none":"block"}
+function el(t,c,txt){const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
+function strip(h){return new DOMParser().parseFromString(h||"","text/html").body.textContent}
+function wiki(t){return W+"/wiki/"+encodeURIComponent(t.replace(/ /g,"_"))}
+function link(href,txt,c){const a=el("a",c,txt);a.href=href;a.target="_blank";a.rel="noopener noreferrer";return a}
+async function search(q){
+  q=q.trim();if(!q)return;
+  $("q2").value=q;show("res");document.title=q+" – Lumen";window.scrollTo(0,0);
+  const ans=$("ans"),L=$("links"),more=$("more");
+  ans.innerHTML='<div class="sk"></div><div class="sk"></div><div class="sk s"></div>';L.textContent="";more.textContent="";renderWeb(q);
+  if(/^lumen$/i.test(q)){ctrl?.abort();$("web").textContent="";ans.innerHTML='<p style="font-size:20px;font-weight:600">🚀 Lumen is made by a school kid, with just one dream: be famous.</p>';return}
+  ctrl?.abort();ctrl=new AbortController();const sig=ctrl.signal;
+  try{
+    const r=await fetch(W+"/w/api.php?action=query&list=search&format=json&origin=*&srlimit=8&srsearch="+encodeURIComponent(q),{signal:sig}).then(r=>r.json());
+    const hits=r.query?.search||[],sug=r.query?.searchinfo?.suggestion;
+    ans.textContent="";
+    if(sug){const p=el("p","mut","Did you mean ");const b=el("button","dym",sug);b.onclick=()=>search(sug);p.append(b,"?");more.append(p)}
+    if(!hits.length){ans.append(el("p",null,"No results found. Try different words."));return}
+    let sum=null;
+    try{const res=await fetch(W+"/api/rest_v1/page/summary/"+encodeURIComponent(hits[0].title.replace(/ /g,"_")),{signal:sig});if(res.ok)sum=await res.json()}catch(e){if(e.name==="AbortError")return}
+    const src=sum?.thumbnail?.source;
+    if(typeof src==="string"&&src.startsWith("https://")){const i=el("img","thumb");i.src=src;i.alt="";ans.append(i)}
+    ans.append(el("p","ttl",hits[0].title),el("p",null,sum?.extract||strip(hits[0].snippet)+"…"),link(wiki(hits[0].title),"Read more on Wikipedia →","more"));
+    L.append(el("h3",null,"Results"));
+    hits.forEach((h,i)=>{const d=el("div","res fade");d.style.animationDelay=(i*70)+"ms";d.append(el("div","dom","en.wikipedia.org › "+h.title),link(wiki(h.title),h.title),el("p",null,strip(h.snippet)+"…"));L.append(d)});
+  }catch(e){if(e.name==="AbortError")return;ans.textContent="";ans.append(el("p","err","Couldn’t reach Wikipedia. Check your internet and try again."))}
+}
+function renderWeb(q){const w=$("web");w.textContent="";const e=encodeURIComponent(q);const d=el("div","eng");[["Google","https://www.google.com/search?q="],["Bing","https://www.bing.com/search?q="],["DuckDuckGo","https://duckduckgo.com/?q="],["YouTube","https://www.youtube.com/results?search_query="]].forEach(([n,u])=>d.append(link(u+e,n+" ↗")));w.append(el("h3",null,"Search this on…"),d)}
+$("f1").onsubmit=e=>{e.preventDefault();search($("q1").value)};
+$("f2").onsubmit=e=>{e.preventDefault();search($("q2").value)};
+$("go1").onclick=()=>search($("q1").value);
+$("lucky").onclick=()=>search(ideas[Math.floor(Math.random()*ideas.length)]);
+$("homeLink").onclick=()=>{show("home");$("q1").value="";document.title="Lumen";$("q1").focus()};
+document.querySelectorAll(".clr").forEach(b=>b.onclick=()=>{const i=b.parentNode.querySelector("input");i.value="";i.focus()});
+</script>
+</body>
+</html>
